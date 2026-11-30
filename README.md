@@ -173,14 +173,15 @@ requirements.txt          Python dependencies
 
 The project will use a prepared CSV based on historical data collected from [Yahoo Finance](https://finance.yahoo.com/) with the [`yfinance`](https://github.com/ranaroussi/yfinance) Python library. The application will read the saved CSV rather than downloading data at runtime, which keeps demonstrations reproducible and avoids requiring a network connection when the app runs.
 
-The planned dataset contains 12 stocks across four sectors:
+The planned dataset contains 20 stocks across five sectors:
 
 | Sector | Tickers |
 |---|---|
-| Technology | AAPL, MSFT, NVDA |
-| Healthcare | JNJ, PFE, UNH |
-| Financials | JPM, BAC, GS |
-| Consumer | KO, WMT, MCD |
+| Technology | AAPL, MSFT, NVDA, ORCL |
+| Healthcare | JNJ, PFE, UNH, ABBV |
+| Financials | JPM, BAC, GS, V |
+| Consumer | KO, WMT, MCD, PG |
+| Energy | XOM, CVX, COP, SLB |
 
 The historical period will be approximately one year of daily observations, targeted for January 1, 2025 through December 31, 2025. The final available trading dates, retrieval date, and any excluded rows will be recorded when the dataset is prepared. Adjusted closing prices will be used where available. Sector labels will be documented from Yahoo Finance company classifications and stored in the dataset so the application does not need to query company information at runtime.
 
