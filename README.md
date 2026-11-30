@@ -171,7 +171,7 @@ requirements.txt          Python dependencies
 
 ## Data source and assumptions
 
-The project will use a prepared CSV based on historical data collected from [Yahoo Finance](https://finance.yahoo.com/) with the [`yfinance`](https://github.com/ranaroussi/yfinance) Python library. The application will read the saved CSV rather than downloading data at runtime, which keeps demonstrations reproducible and avoids requiring a network connection when the app runs.
+The project uses a prepared CSV based on historical data collected from [Yahoo Finance](https://finance.yahoo.com/). The included Python download script uses the standard library, while the application reads the saved CSV rather than downloading data at runtime. This keeps demonstrations reproducible and avoids requiring a network connection when the app runs.
 
 The dataset contains 20 stocks across five sectors:
 
