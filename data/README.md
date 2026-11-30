@@ -2,7 +2,7 @@
 
 ## Source
 
-`stocks.csv` contains daily adjusted closing prices downloaded from Yahoo Finance's chart endpoint using the included `scripts/download_dataset.ps1` script. The script uses the Yahoo Finance symbol history for each ticker and stores a stable local CSV so the application does not need a live network request at runtime.
+`stocks.csv` contains daily adjusted closing prices downloaded from Yahoo Finance's chart endpoint using the included `scripts/download_dataset.py` script. The script uses Python's standard library and stores a stable local CSV so the application does not need a live network request at runtime.
 
 ## Dataset contents
 
