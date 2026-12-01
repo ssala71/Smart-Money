@@ -2,7 +2,7 @@
 
 ## Current status
 
-Person 1 completed the data and analysis foundation and the remaining portfolio and application integration work. Person 2 remains listed as a team member in the root README, but the remaining implementation is assigned to Person 1.
+Person 1 completed the data and analysis foundation and the remaining portfolio and application integration work. Person 2 completed the initial Streamlit frontend and presentation contributions; Person 1 integrated and finalized those contributions with the modular backend.
 
 ## Completed foundation
 
@@ -18,6 +18,12 @@ Person 1 completed the data and analysis foundation and the remaining portfolio 
 - `backend/validation.py` implements investment, risk-profile, and allocation validation.
 - `app.py` connects the modules through the Streamlit interface and only recalculates after Analyze is submitted.
 - `tests/test_portfolio_and_calculations.py` covers portfolio selection, allocation totals, comparisons, and the decline scenario.
+
+## Person 2 contributions included
+
+- The initial Streamlit interface connected the analysis and scoring work to portfolio inputs and result sections.
+- The presentation PDF is stored in `presentation/SmartMoneySlides.pdf`.
+- The final `app.py` retains those interface requirements while adding the modular strategy, calculation, and validation integrations.
 
 ## Integration contract
 

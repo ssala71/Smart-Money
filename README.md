@@ -11,7 +11,7 @@ Smart Money is a simple educational Streamlit application that helps first-time 
 
 ## Work division
 
-The project was planned as two sequential halves. Person 1 completed the data and analysis foundation and now owns the remaining portfolio, application, testing, and presentation integration work. Person 2 is listed as a group member, but the remaining implementation is assigned to Person 1.
+The project was planned as two sequential halves. Person 1 completed the data and analysis foundation and the remaining portfolio, application, testing, and presentation integration. Person 2 completed the initial frontend and presentation contributions; Person 1 then integrated those contributions with the modular backend and finalized the application.
 
 ### Person 1 — Completed foundation: data and analysis
 
@@ -56,6 +56,16 @@ Each branch should address one deliverable, include only related changes, and be
 - [ ] Run the complete test suite and Streamlit demonstration on a machine with Python installed.
 
 The remaining implementation is assigned to Person 1 and uses the completed data-loading and stock-analysis foundation. The shared pull-request and final-deliverable checklists below remain joint review responsibilities.
+
+### Person 2 — Completed frontend and presentation contributions
+
+- [x] Create the initial Streamlit frontend connected to the analysis and scoring backend in `app.py`.
+- [x] Add the initial portfolio input controls, stock-analysis display, suggested portfolio, comparison, and decline-scenario sections.
+- [x] Prepare and add the presentation PDF in `presentation/SmartMoneySlides.pdf`.
+- [x] Provide the presentation/report materials used during final integration.
+- [x] Review the integrated application structure and confirm the frontend requirements are represented.
+
+Person 1's final `app.py` preserves and extends Person 2's frontend work with the separated backend modules, validation, deterministic portfolio selection, exact allocation checks, and Analyze-button submission behavior. The presentation materials remain in the repository for submission and review.
 
 ### Required checklist for every pull request
 
