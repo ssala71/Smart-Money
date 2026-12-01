@@ -7,7 +7,7 @@ Smart Money is a simple educational Streamlit application that helps first-time 
 ## Team
 
 - Person 1: Samuel Salazar
-- Person 2: Add team member name here.
+- Person 2: Thet Paing Htoo
 
 ## Work division
 
@@ -231,7 +231,7 @@ Record the test command and its output in the final report or in `tests/README.m
 ## Deliverables
 
 - [Final report](report/README.md) — replace with the completed report link.
-- [Presentation slides](presentation/README.md) — replace with the completed slide-deck link.
+- [Presentation slides](presentation/SmartMoneySlides.pdf) — uploaded presentation PDF.
 - [Test cases and results](tests/README.md) — replace with the completed test evidence link.
 - [Calculation verification](tests/README.md) — replace with the completed verification link.
 - Screenshots — add to `screenshots/`, if applicable.
