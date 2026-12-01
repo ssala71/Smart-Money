@@ -13,7 +13,11 @@ from backend.dataset_validation import validate_project_dataset
 from backend.portfolio_strategy import build_portfolio, get_strategy
 from backend.score_normalization import PROFILE_WEIGHTS, add_profile_scores
 from backend.stock_analysis import analyze_stocks
-from backend.validation import validate_investment_amount, validate_risk_profile
+from backend.validation import (
+    validate_allocations,
+    validate_investment_amount,
+    validate_risk_profile,
+)
 
 
 @st.cache_data
@@ -134,6 +138,7 @@ if st.checkbox("Show historical-return chart"):
 strategy = get_strategy(profile)
 portfolio = build_portfolio(analyses, profile, investment_amount=investment_amount)
 allocations = [float(stock["allocation"]) for stock in portfolio]
+validate_allocations(allocations)
 dollars = dollar_allocations(investment_amount, allocations)
 
 st.subheader(f"2. Recommended {profile} Portfolio")

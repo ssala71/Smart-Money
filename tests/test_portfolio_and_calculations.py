@@ -8,7 +8,13 @@ from backend.calculations import (
     dollar_allocations,
     portfolio_return,
 )
-from backend.portfolio_strategy import build_portfolio
+from backend.portfolio_strategy import (
+    BalancedStrategy,
+    ConservativeStrategy,
+    GrowthStrategy,
+    build_portfolio,
+    select_one_stock_per_sector,
+)
 from backend.validation import validate_allocations, validate_investment_amount
 
 
@@ -57,3 +63,30 @@ def test_decline_scenario_returns_ten_percent_loss() -> None:
     scenario = decline_scenario(10000)
     assert scenario["loss"] == pytest.approx(1000)
     assert scenario["remaining_value"] == pytest.approx(9000)
+
+
+@pytest.mark.parametrize(
+    ("strategy", "expected"),
+    [
+        (ConservativeStrategy(), [0.35, 0.30, 0.20, 0.15]),
+        (BalancedStrategy(), [0.25, 0.25, 0.25, 0.25]),
+        (GrowthStrategy(), [0.40, 0.30, 0.20, 0.10]),
+    ],
+)
+def test_each_strategy_uses_required_allocation_rules(strategy, expected) -> None:
+    allocated = strategy.allocate(sample_analyses()[:4])
+    assert [stock["allocation"] for stock in allocated] == expected
+
+
+def test_sector_ties_break_alphabetically_by_ticker() -> None:
+    analyses = [
+        {"ticker": "ZZZ", "company_name": "Zed", "sector": "Technology", "historical_return": 0.10, "annualized_volatility": 0.10},
+        {"ticker": "AAA", "company_name": "Alpha", "sector": "Technology", "historical_return": 0.10, "annualized_volatility": 0.10},
+        {"ticker": "BBB", "company_name": "Beta", "sector": "Healthcare", "historical_return": 0.10, "annualized_volatility": 0.10},
+        {"ticker": "CCC", "company_name": "Gamma", "sector": "Financials", "historical_return": 0.10, "annualized_volatility": 0.10},
+        {"ticker": "DDD", "company_name": "Delta", "sector": "Energy", "historical_return": 0.10, "annualized_volatility": 0.10},
+    ]
+    selected = select_one_stock_per_sector(analyses, "Balanced")
+    selected_tickers = {stock["ticker"] for stock in selected}
+    assert "AAA" in selected_tickers
+    assert "ZZZ" not in selected_tickers

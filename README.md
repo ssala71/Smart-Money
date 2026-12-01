@@ -134,6 +134,8 @@ Growth       = (0.75 × normalized return) + (0.25 × stability score)
 
 For each sector, the highest-scoring stock for the selected profile is chosen. Ties are broken alphabetically by ticker so that results are deterministic.
 
+Because the application requires exactly four stocks, the sector winners are ranked by profile score and the top four sector winners are selected. This produces four stocks across at least three sectors while preserving the one-winner-per-sector rule.
+
 Allocations:
 
 - **Conservative:** sort by lowest volatility and assign 35%, 30%, 20%, and 15%.
@@ -229,10 +231,10 @@ Record the test command and its output in the final report or in `tests/README.m
 
 ## Deliverables
 
-- [Final report](report/README.md) — replace with the completed report link.
-- [Presentation slides](presentation/SmartMoneySlides.pdf) — uploaded presentation PDF.
-- [Test cases and results](tests/README.md) — replace with the completed test evidence link.
-- [Calculation verification](tests/README.md) — replace with the completed verification link.
+- [Final report](report/) — report materials and analysis documentation.
+- [Presentation slides](presentation/) — presentation PDF and slide materials.
+- [Test cases and results](tests/) — acceptance and calculation tests.
+- [Calculation verification](tests/) — manual formula checks and portfolio tests.
 - Screenshots — add to `screenshots/`, if applicable.
 
 ## Loom video
