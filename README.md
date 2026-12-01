@@ -57,6 +57,16 @@ Each branch should address one deliverable, include only related changes, and be
 
 The remaining implementation is assigned to Person 1 and uses the completed data-loading and stock-analysis foundation. The shared pull-request and final-deliverable checklists below remain joint review responsibilities.
 
+### Person 2 — Completed frontend and presentation contributions
+
+- [x] Create the initial Streamlit frontend connected to the analysis and scoring backend in `app.py`.
+- [x] Add the initial portfolio input controls, stock-analysis display, suggested portfolio, comparison, and decline-scenario sections.
+- [x] Prepare and add the presentation PDF in `presentation/SmartMoneySlides.pdf`.
+- [x] Provide the presentation/report materials used during final integration.
+- [x] Review the integrated application structure and confirm the frontend requirements are represented.
+
+Person 1's final application integrates and extends Person 2's frontend work with the modular backend, validation, deterministic portfolio selection, exact allocation checks, and Analyze-button submission behavior. The presentation materials remain in the repository for submission and review.
+
 ### Required checklist for every pull request
 
 - [ ] The pull request explains exactly what changed.
