@@ -66,16 +66,40 @@ if not csv_files:
     st.stop()
 
 with st.sidebar:
-    st.header("Portfolio Inputs")
-    amount_input = st.text_input("Investment Amount ($)", value="10000", placeholder="e.g., 10000")
-    risk_profile = st.selectbox("Risk Profile", list(PROFILE_WEIGHTS), index=1)
-    analyze_clicked = st.button("Analyze", type="primary", use_container_width=True)
+    with st.form("portfolio_inputs"):
+        st.header("Portfolio Inputs")
+        amount_input = st.text_input(
+            "Investment Amount ($)",
+            value=st.session_state.get("pending_amount", "10000"),
+            placeholder="e.g., 10000",
+        )
+        risk_profile = st.selectbox(
+            "Risk Profile",
+            list(PROFILE_WEIGHTS),
+            index=list(PROFILE_WEIGHTS).index(
+                st.session_state.get("pending_profile", "Balanced")
+            ),
+        )
+        analyze_clicked = st.form_submit_button(
+            "Analyze", type="primary", use_container_width=True
+        )
 
 if analyze_clicked:
+    st.session_state["submitted_amount"] = amount_input
+    st.session_state["submitted_profile"] = risk_profile
     st.session_state["analysis_requested"] = True
-if not st.session_state.get("analysis_requested", False):
+submitted_amount = st.session_state.get("submitted_amount")
+submitted_profile = st.session_state.get("submitted_profile")
+if (
+    not st.session_state.get("analysis_requested", False)
+    or submitted_amount is None
+    or submitted_profile is None
+):
     st.info("Enter an investment amount, choose a risk profile, and click Analyze to generate a portfolio.")
     st.stop()
+
+amount_input = submitted_amount
+risk_profile = submitted_profile
 
 try:
     analyses = load_and_analyze_dataset(str(csv_files[0]))
