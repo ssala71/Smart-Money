@@ -14,7 +14,7 @@ backend/
 └── validation.py
 ```
 
-The first-half foundation will establish the data-loading and stock-analysis responsibilities. The second half will add portfolio strategies, portfolio calculations, validation, and interface integration.
+The data-loading and stock-analysis foundation is complete. The remaining portfolio strategies, calculations, validation, and interface integration are assigned to Person 1.
 
 ## Data location
 
@@ -22,4 +22,4 @@ The prepared stock dataset will be stored in the repository-level `data/stocks.c
 
 ## Current status
 
-This branch establishes the backend boundary and documents the data-source plan. Backend implementation will be added in later branches.
+The backend now contains the complete reusable data, analysis, strategy, calculation, and validation layers used by `app.py`.
