@@ -91,7 +91,7 @@ Person 1's final application integrates and extends Person 2's frontend work wit
 - [ ] Complete the final report and presentation slides.
 - [ ] Record test results and calculation verification.
 - [ ] Capture screenshots and prepare the one-minute demonstration.
-- [ ] Add the Loom URL only after the recording has been completed.
+- [x] Add the Loom URL after the recording has been completed.
 
 ## Features
 
@@ -249,9 +249,9 @@ Record the test command and its output in the final report or in `tests/README.m
 
 ## Loom video
 
-Loom Video: [Add Loom URL here]
+Loom Video: [Watch the Smart Money application demonstration](https://www.youtube.com/watch?v=F_vZ0AnaNsc)
 
-Do not claim that a Loom recording exists until it has been recorded. The final video should be no more than one minute and show the application running.
+The video is intended to be no more than one minute and shows the application running.
 
 ## Branch and pull-request process
 
