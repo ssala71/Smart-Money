@@ -11,22 +11,22 @@ Smart Money is a simple educational Streamlit application that helps first-time 
 
 ## Work division
 
-The project is divided into two sequential, time-balanced halves. Person 1 completes and merges the foundation first. Person 2 then builds the portfolio and interface on top of that foundation. Each person owns eight primary tasks. Each task should be completed in its own branch and linked to a pull request. Check the relevant boxes as work is completed.
+The project was planned as two sequential halves. Person 1 completed the data and analysis foundation and now owns the remaining portfolio, application, testing, and presentation integration work. Person 2 is listed as a group member, but the remaining implementation is assigned to Person 1.
 
-### Person 1 — First half: data and analysis foundation
+### Person 1 — Completed foundation: data and analysis
 
-- [ ] Select the stocks and document the data source, historical period, sectors, adjusted-close field, and cleaning steps.
-- [ ] Implement CSV/API loading and missing-value checks in `data_loader.py`.
-- [ ] Implement historical returns and daily returns in `stock_analysis.py`.
-- [ ] Implement annualized volatility using the 252-trading-day convention.
-- [ ] Implement normalization, stability scores, and profile-score inputs.
-- [ ] Add dataset validation for stock count, sector count, required columns, and usable price history.
-- [ ] Add unit tests and manual verification for the data and analysis calculations.
-- [ ] Complete the data, calculations, and limitations documentation, then open the foundation pull request.
+- [x] Select the stocks and document the data source, historical period, sectors, adjusted-close field, and cleaning steps.
+- [x] Implement CSV/API loading and missing-value checks in `data_loader.py`.
+- [x] Implement historical returns and daily returns in `stock_analysis.py`.
+- [x] Implement annualized volatility using the 252-trading-day convention.
+- [x] Implement normalization, stability scores, and profile-score inputs.
+- [x] Add dataset validation for stock count, sector count, required columns, and usable price history.
+- [x] Add unit tests and manual verification for the data and analysis calculations.
+- [x] Complete the data, calculations, and limitations documentation, then open the foundation pull request.
 
-Person 1 should open and merge this pull request before Person 2 begins the second half. The pull request should include the working dataset, reusable analysis functions, calculation tests, and any required data documentation.
+The data and analysis foundation is complete and is reused by the remaining integration work below.
 
-#### Person 1 branch and deliverable plan
+#### Completed foundation branch history
 
 These are planning branches only. Do not create or implement them until the corresponding task is ready. Complete and merge them in the order shown so each branch has a clear deliverable.
 
@@ -43,20 +43,19 @@ These are planning branches only. Do not create or implement them until the corr
 
 Each branch should address one deliverable, include only related changes, and be merged through a pull request. If implementation branches are later needed, keep the same names and add the relevant code and tests only after the planning and verification work is approved.
 
-### Person 2 — Second half: portfolio and application integration
+### Person 1 — Remaining work: portfolio and application integration
 
-- [ ] Implement `ConservativeStrategy`, `BalancedStrategy`, and `GrowthStrategy` in `portfolio_strategy.py`.
-- [ ] Implement one-stock-per-sector selection with alphabetical ticker tie-breaking.
-- [ ] Implement Conservative, Balanced, and Growth allocation rules.
-- [ ] Implement dollar allocations, weighted portfolio return, equal-weight comparison, and final values in `calculations.py`.
-- [ ] Implement the 10% decline scenario and its loss and remaining-value explanation.
-- [ ] Implement investment-amount, risk-profile, and 100%-allocation validation in `validation.py`.
-- [ ] Build `app.py`, including the sidebar, analysis table, historical-return chart, recommended portfolio, comparisons, scenario, disclaimer, and limitations.
-- [ ] Add end-to-end acceptance tests, complete the architecture/interface/testing documentation and slides, then open the integration pull request.
+- [x] Implement `ConservativeStrategy`, `BalancedStrategy`, and `GrowthStrategy` in `backend/portfolio_strategy.py`.
+- [x] Implement one-stock-per-sector selection with deterministic alphabetical ticker tie-breaking.
+- [x] Implement Conservative, Balanced, and Growth allocation rules.
+- [x] Implement dollar allocations, weighted portfolio return, equal-weight comparison, and final values in `backend/calculations.py`.
+- [x] Implement the 10% decline scenario and its loss and remaining-value explanation.
+- [x] Implement investment-amount, risk-profile, and 100%-allocation validation in `backend/validation.py`.
+- [x] Build `app.py`, including the sidebar, analysis table, historical-return chart, recommended portfolio, comparisons, scenario, disclaimer, and limitations.
+- [x] Add portfolio and calculation acceptance tests in `tests/test_portfolio_and_calculations.py`.
+- [ ] Run the complete test suite and Streamlit demonstration on a machine with Python installed.
 
-Person 2 should begin after Person 1's pull request is merged. Person 2 should use the merged analysis functions rather than duplicating them, then open a second pull request containing the portfolio logic, interface integration, and end-to-end acceptance tests.
-
-The two halves are intended to be equal in scope: each person owns eight primary tasks, writes one major documentation area, and adds tests for their work. Person 1 owns the reusable foundation; Person 2 owns the final integration and user flow. The shared pull-request and final-deliverable checklists below are joint responsibilities and are not assigned to only one person.
+The remaining implementation is assigned to Person 1 and uses the completed data-loading and stock-analysis foundation. The shared pull-request and final-deliverable checklists below remain joint review responsibilities.
 
 ### Required checklist for every pull request
 
